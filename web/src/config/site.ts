@@ -15,11 +15,11 @@ export const SITE = {
   /** On-chain addresses on Elysium mainnet (chain 99901). Empty = not deployed yet. */
   addresses: {
     /** Ely500Index (contracts/script/Deploy.s.sol prints it). */
-    index: "" as `0x${string}` | "",
+    index: "0x4C7520F81478FC6f1aF16C39dfcF797e6F9eE594" as `0x${string}` | "",
     /** Ely500Zap: mint and redeem with HYPE. */
-    zap: "" as `0x${string}` | "",
+    zap: "0xB5e732FeEE81ADAdCA8eD831c039170A41CA106f" as `0x${string}` | "",
     /** Block the contracts were deployed at, so activity reads don't scan the whole chain. */
-    deployBlock: 0,
+    deployBlock: 14630566,
     /** Uniswap v4 PoolManager on Elysium. */
     poolManager: "0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1" as `0x${string}`,
     /** The $E500 token, once launched on Montra. */
