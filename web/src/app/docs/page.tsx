@@ -24,10 +24,10 @@ export default function Docs() {
       body: (
         <>
           <p>
-            {sym} is a token on Elysium mainnet (chain {ELYSIUM.id}) backed by a fixed basket of tokenized stocks: the default basket per token is 0.1 wSPYx (S&amp;P 500),
-            0.1 wQQQx (Nasdaq-100) and 0.5 wNVDAx (NVIDIA). The contract holds those stocks for every {sym} in existence.
+            {sym} is a token on Elysium mainnet (chain {ELYSIUM.id}) backed by a fixed basket of tokenized stocks: the basket per token is 0.1 wSPYx (S&amp;P 500) and 0.5
+            wNVDAx (NVIDIA). The contract holds those stocks for every {sym} in existence.
           </p>
-          <p>It works like holding the three stocks yourself, in one token you can move, trade or redeem.</p>
+          <p>It works like holding both stocks yourself, in one token you can move, trade or redeem.</p>
         </>
       ),
     },
@@ -99,7 +99,7 @@ export default function Docs() {
     <DocLayout
       label="Docs"
       title={`How ${SITE.brand.name} works`}
-      summary={<p>One token backed by S&amp;P 500, Nasdaq-100 and NVIDIA tokens. Mint and redeem it any time, with HYPE or with the stocks themselves.</p>}
+      summary={<p>One token backed by S&amp;P 500 and NVIDIA tokens. Mint and redeem it any time, with HYPE or with the stocks themselves.</p>}
       sections={sections}
     />
   );

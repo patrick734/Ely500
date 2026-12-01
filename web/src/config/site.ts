@@ -29,7 +29,6 @@ export const SITE = {
   /** Display names for the basket's stocks (the contract is the source of truth for which ones and how many). */
   names: {
     "0x437c847644ff22cbcf0ea56896aa25504aad93b4": "S&P 500",
-    "0x9039ebd84ee2a0e198eb265e692390762995872c": "Nasdaq-100",
     "0x11265018bf2d5a99fb71efae73ad670203c1df44": "NVIDIA",
   } as Record<string, string>,
 

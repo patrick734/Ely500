@@ -40,11 +40,10 @@ h1 span{color:#8B9CFF}
 <div class="wrap">
   <div class="row">${mark(42)}<span>Ely<b>500</b></span><span class="tag">$E500</span></div>
   <div class="kick">ELYSIUM · TOKENIZED STOCK INDEX</div>
-  <h1>One token.<br><span>S&amp;P 500 + Nasdaq-100 + NVIDIA.</span></h1>
+  <h1>One token.<br><span>S&amp;P 500 + NVIDIA.</span></h1>
 </div>
 <div class="feed">
   <div><span>wSPYx <i>· S&amp;P 500</i></span><b>0.1</b></div>
-  <div><span>wQQQx <i>· Nasdaq-100</i></span><b>0.1</b></div>
   <div><span>wNVDAx <i>· NVIDIA</i></span><b>0.5</b></div>
   <div><span><i>per iE500 · mint &amp; redeem any time</i></span><span></span></div>
 </div>

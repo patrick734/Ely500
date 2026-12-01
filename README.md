@@ -1,7 +1,7 @@
 # Ely500 ($E500)
 
 One token backed by a fixed basket of tokenized stocks on **Elysium mainnet** (chain 99901): by default, per index
-token, **0.1 wSPYx (S&P 500) + 0.1 wQQQx (Nasdaq-100) + 0.5 wNVDAx (NVIDIA)**. Mint it with the stocks or with HYPE,
+token, **0.1 wSPYx (S&P 500) + 0.5 wNVDAx (NVIDIA)**. Mint it with the stocks or with HYPE,
 redeem it for either, at any time. No manager, no rebalancing, no price feed.
 
 | Folder | What's in it |
@@ -22,8 +22,8 @@ pool (exact output) and mints, or redeems and sells each stock (exact input). Th
 `minHypeOut`) bounds the price; a partial fill reverts. The owner can point a stock at a different pool, since liquidity
 moves; routes never touch the backing.
 
-Which stocks could go in: only wSPYx, wQQQx and wNVDAx have HYPE pools with real liquidity on Elysium today (the
-others' pools are empty or missing). The deploy script refuses a route whose pool has no liquidity.
+Which stocks could go in: only wSPYx and wNVDAx have HYPE pools with liquidity on Elysium today. wQQQx had one
+until recently; it can be added in a new deployment if its pools refill (the others' pools are empty or missing). The deploy script refuses a route whose pool has no liquidity.
 
 ## Tests
 

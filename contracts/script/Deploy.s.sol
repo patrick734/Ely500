@@ -12,8 +12,8 @@ import {Ely500Index} from "../src/Ely500Index.sol";
 import {Ely500Zap} from "../src/Ely500Zap.sol";
 
 /**
- * Deploys Ely500Index and Ely500Zap on Elysium mainnet. Default basket per index token: 0.1 wSPYx + 0.1 wQQQx +
- * 0.5 wNVDAx, with 0.1% mint and redeem fees. Override with TOKENS, UNITS, ROUTE_FEES, ROUTE_SPACINGS (comma lists in
+ * Deploys Ely500Index and Ely500Zap on Elysium mainnet. Default basket per index token: 0.1 wSPYx + 0.5 wNVDAx,
+ * with 0.1% mint and redeem fees. Override with TOKENS, UNITS, ROUTE_FEES, ROUTE_SPACINGS (comma lists in
  * the same order), MINT_FEE_BPS and REDEEM_FEE_BPS. The script checks every route's pool exists and has liquidity.
  *
  *   forge script script/Deploy.s.sol --rpc-url elysium --broadcast --account deployer
@@ -25,22 +25,19 @@ contract Deploy is Script {
     function run() external returns (Ely500Index index, Ely500Zap zap) {
         if (block.chainid != 99901 && !vm.envOr("ALLOW_OTHER_CHAIN", false)) revert("Not Elysium mainnet (chain 99901)");
         IPoolManager pm = IPoolManager(vm.envOr("POOL_MANAGER", address(0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1)));
-        address[] memory dTokens = new address[](3);
+        // wQQQx would fit, but none of its HYPE pools has liquidity right now; add it back with TOKENS/UNITS if one does.
+        address[] memory dTokens = new address[](2);
         dTokens[0] = 0x437c847644ff22Cbcf0eA56896aA25504Aad93b4; // wSPYx
-        dTokens[1] = 0x9039Ebd84eE2a0e198EB265E692390762995872C; // wQQQx
-        dTokens[2] = 0x11265018bF2d5a99fb71EFaE73aD670203C1dF44; // wNVDAx
-        uint256[] memory dUnits = new uint256[](3);
+        dTokens[1] = 0x11265018bF2d5a99fb71EFaE73aD670203C1dF44; // wNVDAx
+        uint256[] memory dUnits = new uint256[](2);
         dUnits[0] = 0.1 ether;
-        dUnits[1] = 0.1 ether;
-        dUnits[2] = 0.5 ether;
-        uint256[] memory dFees = new uint256[](3);
+        dUnits[1] = 0.5 ether;
+        uint256[] memory dFees = new uint256[](2);
         dFees[0] = 3000;
         dFees[1] = 3000;
-        dFees[2] = 3000;
-        uint256[] memory dSpacings = new uint256[](3);
+        uint256[] memory dSpacings = new uint256[](2);
         dSpacings[0] = 60;
         dSpacings[1] = 60;
-        dSpacings[2] = 60;
 
         address[] memory tokens = vm.envOr("TOKENS", ",", dTokens);
         uint256[] memory units = vm.envOr("UNITS", ",", dUnits);
